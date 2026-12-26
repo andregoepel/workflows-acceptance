@@ -7,9 +7,19 @@ on:
 permissions: {}
 
 jobs:
-  register:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    steps:
-      - name: Register the workflow identity
-        run: echo "A pull request connects this workflow once its numeric ID is known."
+  image:
+    uses: andregoepel/workflows/.github/workflows/verified-main-image.yml@851430262d5d0132986e9fb26ce81695975a5f0d # workflows PR 78
+    permissions:
+      contents: read
+      actions: read
+      packages: write
+    with:
+      app-id: workflows-acceptance
+      source-repository: andregoepel/workflows-acceptance
+      source-repository-id: "1512676488"
+      build-workflow-path: .github/workflows/build-main.yml
+      build-workflow-id: "469287213"
+      gates: '{"ci":{"path":".github/workflows/ci.yml","id":469287215}}'
+      image: ghcr.io/andregoepel/workflows-acceptance
+      dockerfile: Dockerfile
+      context: .
