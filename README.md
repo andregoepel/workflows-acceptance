@@ -17,4 +17,11 @@ The image, tags and releases contain no application. Do not deploy them.
 `main` accepts changes only through a pull request. The CI is deliberately not a required check,
 because the refusal needs a commit on `main` whose CI failed.
 
+## Reruns
+
+Rerun only the job `image / build`, never the whole run. A rerun of all jobs removes the artifact of
+the earlier attempt at GitHub, and the producer then refuses to reuse the image. Run
+[51965927284](https://github.com/andregoepel/workflows-acceptance/actions/runs/51965927284) shows
+this case.
+
 Tracking issue: [andregoepel/andregoepel-dev#344](https://github.com/andregoepel/andregoepel-dev/issues/344)
